@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tally — wireframe: Players and scores</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        margin: 0;
+        background: #f4f5f7;
+        color: #1a1a1a;
+      }
+      .frame {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+      h1 { font-size: 2rem; margin: 0 0 4px; }
+      .tagline { color: #666; margin: 0 0 20px; font-size: 0.9rem; }
+
+      .leader {
+        background: #fff7db;
+        border: 1px solid #e6d27a;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+      .leader small { display: block; font-weight: 400; color: #7a6a1e; }
+
+      form.add {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      form.add input {
+        flex: 1;
+        padding: 12px;
+        font-size: 1rem;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+      }
+      form.add button {
+        padding: 12px 20px;
+        font-size: 1rem;
+        border: 0;
+        border-radius: 8px;
+        background: #2b6cb0;
+        color: #fff;
+        cursor: pointer;
+      }
+
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: #fff;
+        border: 1px solid #e2e2e2;
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 12px;
+      }
+      .row .name { flex: 1; font-size: 1.1rem; font-weight: 600; }
+      .row .score {
+        min-width: 3ch;
+        text-align: center;
+        font-size: 1.6rem;
+        font-variant-numeric: tabular-nums;
+        font-weight: 700;
+      }
+      .tap {
+        width: 52px;
+        height: 52px;
+        font-size: 1.6rem;
+        border: 0;
+        border-radius: 50%;
+        cursor: pointer;
+        line-height: 1;
+      }
+      .tap.plus { background: #2f855a; color: #fff; }
+      .tap.minus { background: #c53030; color: #fff; }
+      .row .remove {
+        background: none;
+        border: 0;
+        color: #999;
+        font-size: 1.2rem;
+        cursor: pointer;
+        padding: 4px;
+      }
+
+      .empty {
+        color: #888;
+        text-align: center;
+        padding: 32px 0;
+        font-style: italic;
+      }
+
+      .note {
+        margin-top: 32px;
+        padding: 12px 16px;
+        background: #eef4fb;
+        border-left: 4px solid #2b6cb0;
+        font-size: 0.85rem;
+        color: #33455c;
+        border-radius: 4px;
+      }
+      .note b { color: #1a2c40; }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <h1>Tally</h1>
+      <p class="tagline">A shared scoreboard for game nights.</p>
+
+      <div class="leader">
+        Leaders: Ann, Bo — 5
+        <small>Ties list every leader. With no players this shows a prompt to add one.</small>
+      </div>
+
+      <form class="add">
+        <input type="text" placeholder="Player name" value="" />
+        <button type="submit">Add</button>
+      </form>
+
+      <div class="row">
+        <button class="tap minus" title="Subtract point">−</button>
+        <span class="score">5</span>
+        <button class="tap plus" title="Add point">+</button>
+        <span class="name">Ann</span>
+        <button class="remove" title="Remove player">✕</button>
+      </div>
+
+      <div class="row">
+        <button class="tap minus" title="Subtract point">−</button>
+        <span class="score">5</span>
+        <button class="tap plus" title="Add point">+</button>
+        <span class="name">Bo</span>
+        <button class="remove" title="Remove player">✕</button>
+      </div>
+
+      <div class="row">
+        <button class="tap minus" title="Subtract point">−</button>
+        <span class="score">2</span>
+        <button class="tap plus" title="Add point">+</button>
+        <span class="name">Cy</span>
+        <button class="remove" title="Remove player">✕</button>
+      </div>
+
+      <!-- Empty state (shown when no players exist) -->
+      <!-- <div class="empty">No players yet — add one above to start scoring.</div> -->
+
+      <div class="note">
+        <b>Slice: Players and scores (roadmap item 1).</b> Big <b>+</b>/<b>−</b>
+        tap targets adjust each score; scores may go negative. A leader banner
+        names whoever's ahead (all of them on a tie). Scoring logic lives in an
+        importable <b>scoreboard.js</b> tested with <code>node --test</code>.
+        <br /><br />
+        <b>Out of scope here:</b> saving across reloads, round history, share
+        links, and the full accessibility pass — those are later roadmap slices.
+      </div>
+    </div>
+  </body>
+</html>

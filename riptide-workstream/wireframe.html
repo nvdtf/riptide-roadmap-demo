@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tally — Players and Scores Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 24px;
+            max-width: 500px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 24px;
+            color: #2d3748;
+        }
+        
+        /* Leader section */
+        .leader-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .leader-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .leader-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .leader-score {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        
+        /* Add player section */
+        .add-player {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        
+        .add-player input {
+            flex: 1;
+            padding: 12px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        
+        .add-player input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .add-player button {
+            padding: 12px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        
+        .add-player button:hover {
+            background: #5568d3;
+        }
+        
+        .add-player button:active {
+            background: #4452b8;
+            transform: scale(0.98);
+        }
+        
+        /* Players list */
+        .players-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .player-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f7fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            transition: background 0.2s;
+        }
+        
+        .player-row:hover {
+            background: #edf2f7;
+        }
+        
+        .player-name {
+            flex: 1;
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+        
+        .score-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .score-btn {
+            width: 48px;
+            height: 48px;
+            border: 2px solid #cbd5e0;
+            background: white;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #2d3748;
+            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .score-btn:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        
+        .score-btn:active {
+            background: #e6e9ff;
+            transform: scale(0.96);
+        }
+        
+        .score-display {
+            min-width: 50px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: #2d3748;
+        }
+        
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #718096;
+        }
+        
+        .empty-state p {
+            font-size: 14px;
+        }
+        
+        /* Annotations */
+        .annotation {
+            font-size: 11px;
+            color: #718096;
+            font-style: italic;
+            margin-top: 4px;
+            padding: 0 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tally</h1>
+        
+        <!-- Leader Section -->
+        <div class="leader-section">
+            <div class="leader-label">Current Leader</div>
+            <div class="leader-name">Alice</div>
+            <div class="leader-score">42</div>
+        </div>
+        
+        <!-- Add Player Form -->
+        <div class="add-player">
+            <input 
+                type="text" 
+                placeholder="Enter player name…" 
+                value="Bob"
+            />
+            <button>Add Player</button>
+        </div>
+        <div class="annotation">Name input with add button</div>
+        
+        <!-- Players List -->
+        <div class="players-list">
+            <div class="player-row">
+                <div class="player-name">Alice</div>
+                <div class="score-controls">
+                    <button class="score-btn">−</button>
+                    <div class="score-display">42</div>
+                    <button class="score-btn">+</button>
+                </div>
+            </div>
+            <div class="annotation">Player row with − and + buttons (48×48px tap targets)</div>
+            
+            <div class="player-row">
+                <div class="player-name">Charlie</div>
+                <div class="score-controls">
+                    <button class="score-btn">−</button>
+                    <div class="score-display">38</div>
+                    <button class="score-btn">+</button>
+                </div>
+            </div>
+            
+            <div class="player-row">
+                <div class="player-name">Diana</div>
+                <div class="score-controls">
+                    <button class="score-btn">−</button>
+                    <div class="score-display">35</div>
+                    <button class="score-btn">+</button>
+                </div>
+            </div>
+            <div class="annotation">Large buttons for easy tapping; scores update in real-time</div>
+        </div>
+    </div>
+</body>
+</html>

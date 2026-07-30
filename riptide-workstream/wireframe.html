@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tally — wireframe: players &amp; scores</title>
+<style>
+  :root {
+    --ink: #1c2330;
+    --muted: #6b7484;
+    --accent: #2f6fed;
+    --line: #d9dee7;
+    --bg: #f4f6f9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  .note {
+    max-width: 420px;
+    margin: 12px auto;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #7a5b00;
+    background: #fff7dd;
+    border: 1px dashed #d9b64a;
+    border-radius: 8px;
+  }
+  .phone {
+    max-width: 420px;
+    margin: 8px auto 40px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 16px 28px;
+  }
+  h1 { font-size: 28px; margin: 0 0 14px; }
+
+  /* Add-player form */
+  form.add {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  form.add input {
+    flex: 1;
+    font-size: 17px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+  form.add button {
+    font-size: 17px;
+    padding: 12px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* Leader banner */
+  .leader {
+    background: #eef3ff;
+    border: 1px solid #c6d6ff;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+  .leader strong { color: var(--accent); }
+
+  /* Player rows */
+  ul.players { list-style: none; margin: 0; padding: 0; }
+  ul.players li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .name { flex: 1; font-size: 18px; font-weight: 600; }
+  .score {
+    font-size: 26px;
+    font-variant-numeric: tabular-nums;
+    min-width: 44px;
+    text-align: center;
+  }
+  button.bump {
+    width: 56px;
+    height: 56px;
+    font-size: 26px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  button.bump.plus { background: var(--accent); color: #fff; border: 0; }
+  button.remove {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--muted);
+  }
+  .empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 28px 0;
+    font-size: 15px;
+  }
+</style>
+</head>
+<body>
+
+<p class="note">Wireframe only — static mock of the "Players and scores"
+slice. Screen 1: scoreboard with players; screen 2: empty state on first
+open. Real version renders from <code>game.js</code>.</p>
+
+<div class="phone">
+  <h1>Tally</h1>
+
+  <form class="add" onsubmit="return false">
+    <input type="text" placeholder="Player name" aria-label="Player name" />
+    <button type="submit">Add</button>
+  </form>
+
+  <div class="leader">🏆 <strong>Maya</strong> leads with 7</div>
+
+  <ul class="players">
+    <li>
+      <span class="name">Maya</span>
+      <button class="bump">−</button>
+      <span class="score">7</span>
+      <button class="bump plus">+</button>
+      <button class="remove" title="Remove player">✕</button>
+    </li>
+    <li>
+      <span class="name">Sam</span>
+      <button class="bump">−</button>
+      <span class="score">5</span>
+      <button class="bump plus">+</button>
+      <button class="remove" title="Remove player">✕</button>
+    </li>
+    <li>
+      <span class="name">Rio</span>
+      <button class="bump">−</button>
+      <span class="score">-1</span>
+      <button class="bump plus">+</button>
+      <button class="remove" title="Remove player">✕</button>
+    </li>
+  </ul>
+</div>
+
+<p class="note">Tie case: the banner reads
+“🏆 <strong>Maya &amp; Sam</strong> tied at 7”. +/− buttons are ≥56&nbsp;px
+tap targets; scores can go negative.</p>
+
+<div class="phone">
+  <h1>Tally</h1>
+
+  <form class="add" onsubmit="return false">
+    <input type="text" placeholder="Player name" aria-label="Player name" />
+    <button type="submit">Add</button>
+  </form>
+
+  <p class="empty">Add players to start scoring.</p>
+</div>
+
+<p class="note">Empty state on first open — no leader banner, just the
+form and a hint. Input refocuses after each Add for fast entry.</p>
+
+</body>
+</html>
